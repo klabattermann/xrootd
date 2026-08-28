@@ -48,7 +48,7 @@
     XrdOucXAttr<XrdCksXAttr> xCS;
     struct stat Stat;
     const char *csCmd;
-  
+
 /******************************************************************************/
 /*                               D i s p l a y                                */
 /******************************************************************************/
@@ -71,11 +71,11 @@ void Display()
 //
    std::cout <<xCS.Attr.Cks.Name<<' '<<csBuff<<stale<<std::endl;
 }
-  
+
 /******************************************************************************/
 /*                                U n a b l e                                 */
 /******************************************************************************/
-  
+
 void Unable(int rc)
 {
    char eBuff[256];
@@ -89,7 +89,7 @@ void Unable(int rc)
 /******************************************************************************/
 /*                                 U s a g e                                  */
 /******************************************************************************/
-  
+
 void Usage(int rc)
 {
    std::cerr <<"Usage: xrdcks <path> <cksname> [<cksval>|delete]\n"
@@ -104,7 +104,7 @@ void Usage(int rc)
 /******************************************************************************/
 /*                                  m a i n                                   */
 /******************************************************************************/
-  
+
 int main(int argc, char *argv[])
 {
    char *csName, *csPath, *csVal;
@@ -127,11 +127,11 @@ int main(int argc, char *argv[])
 
 // Determine what we should be doing
 //
-   if (argc < 3) csCmd = "query";
+   if (argc <= 3) csCmd = "query";
       else {csVal = argv[3];
             if (!strcmp("delete", csVal)) csCmd = "delete";
                else {csCmd = "set";
-                     if (strncmp("0x", csVal, 2)) csVal += 2;
+                     if (!strncmp("0x", csVal, 2)) csVal += 2;
                      if (!xCS.Attr.Cks.Set(csVal, strlen(csVal)))
                         {std::cerr <<"xrdcks: checksum value is invalid"
                                    <<std::endl;
@@ -148,7 +148,7 @@ int main(int argc, char *argv[])
 // Handle query request
 //
    if (*csCmd == 'q')
-      {if ((rc = xCS.Get(csPath))) Unable(rc);
+      {if ((rc = xCS.Get(csPath)) < 0) Unable(rc);
        if (strcmp(xCS.Attr.Cks.Name, csName)) Unable(EILSEQ);
        Display();
        exit(0);
