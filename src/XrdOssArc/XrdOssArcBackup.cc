@@ -251,7 +251,7 @@ bool XrdOssArcBackupTask::BkpXeq()
        const char* pstArgv[] = {"dispose", theScope, manPFN};
        int pstArgc = sizeof(pstArgv)/sizeof(char*);
 
-       DEBUG("Running "<<Config.PrepArcName<<' '<<pstArgv[0]<<' '<<pstArgv[1]
+       DEBUG("Running "<<Config.PostArcName<<' '<<pstArgv[0]<<' '<<pstArgv[1]
                   <<' '<<pstArgv[2]);
 
        if (!(rc = Config.PostArcProg->Run(&pstSup, pstArgv, pstArgc)))
